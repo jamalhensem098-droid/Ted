@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kue Ultah Spesial </title>
+    <style>
+        /* Reset & Background */
+        * { margin: 0; padding: 0; box-box: border-box; }
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #ffecf2; /* Warna latar cute */
+            background-image: radial-gradient(#ffc2d4 1px, transparent 1px);
+            background-size: 25px 25px;
+            font-family: 'Arial Rounded MT Bold', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Container Kue */
+        .cake-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animasi Jatuh Realistis */
+        @keyframes dropIn {
+            0% { transform: translateY(-1000px); opacity: 0; }
+            70% { transform: translateY(20px); }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .layer {
+            position: relative;
+            animation: dropIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            border-radius: 50% / 20px; /* Bikin efek 3D bulat */
+            margin-bottom: -25px; /* Tumpukan biar rapat */
+            box-shadow: inset 0 -10px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Layer Kue (4 Lapis) */
+        .l1 { width: 280px; height: 80px; background: #5d4037; animation-delay: 0.5s; z-index: 1; } /* Bawah */
+        .l2 { width: 240px; height: 75px; background: #ad1457; animation-delay: 1.2s; z-index: 2; }
+        .l3 { width: 200px; height: 70px; background: #ffa000; animation-delay: 1.9s; z-index: 3; }
+        .l4 { width: 160px; height: 65px; background: #ec407a; animation-delay: 2.6s; z-index: 4; } /* Atas */
+
+        /* Krim Lumer (Realistis) */
+        .cream {
+            width: 160px;
+            height: 40px;
+            background: #ffffff;
+            border-radius: 50% 50% 15px 15px;
+            animation: dropIn 0.8s forwards 3.3s;
+            opacity: 0;
+            z-index: 5;
+            position: relative;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Tetesan Krim */
+        .cream::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 10px;
+            width: 140px; height: 35px;
+            background: radial-gradient(circle at 15px 10px, white 15px, transparent 16px),
+                        radial-gradient(circle at 50px 20px, white 20px, transparent 21px),
+                        radial-gradient(circle at 90px 15px, white 18px, transparent 19px),
+                        radial-gradient(circle at 125px 10px, white 15px, transparent 16px);
+        }
+
+        /* Lilin */
+        .candle {
+            width: 14px;
+            height: 50px;
+            background: linear-gradient(to right, #00c853, #b2ff59);
+            border-radius: 4px;
+            animation: dropIn 0.6s forwards 4s;
+            opacity: 0;
+            z-index: 6;
+            margin-bottom: -10px; /* Nancep di krim */
+        }
+
+        .flame {
+            width: 16px;
+            height: 25px;
+            background: #ffab00;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -28px;
+            box-shadow: 0 0 20px #ff6f00, 0 0 40px #ffd600;
+            animation: flicker 0.1s infinite alternate;
+        }
+
+        @keyframes flicker { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        /* Piring */
+        .plate {
+            width: 350px;
+            height: 30px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: dropIn 0.8s forwards 0.1s;
+            opacity: 0;
+            z-index: 0;
+            margin-top: 10px;
+            box-shadow: 0 10px 0 #ddd, 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Tulisan */
+        .text {
+            margin-top: 50px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s forwards 4.8s;
+        }
+
+        h1 { font-size: 3.5rem; color: #c2185b; text-shadow: 3px 3px 0 white; }
+
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+
+    <div class="cake-box">
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+        
+        <div class="cream"></div>
+
+        <div class="layer l4"></div>
+        <div class="layer l3"></div>
+        <div class="layer l2"></div>
+        <div class="layer l1"></div>
+
+        <div class="plate"></div>
+    </div>
+
+    <div class="text">
+        <h1>Happy Birthday!</h1>
+        <p style="color: #ad1457; font-size: 1.2rem;"></p>
+    </div>
+
+</body>
+</html>
